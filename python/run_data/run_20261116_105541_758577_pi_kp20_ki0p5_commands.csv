@@ -1,0 +1,16 @@
+time_s,gui_setpoint_C,controller_mode,kp_pwm_per_C,ki_pwm_per_C_s,requested_signed_pwm,commanded_signed_pwm,waveform,Ta_C,Tb_C,period_s,wave_origin_s,phase_rad,segment_id,ambient_C,heating_chi_C_per_pwm,cooling_chi_C_per_pwm,feedforward_source,output_stopped,host_monotonic_s,raw_controller_signed_pwm,cooling_multiplier_r,measured_rod_base_C
+42.022,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335973.79679025,0.0,2.4902,23.966064
+42.85,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335974.596737583,0.0,2.4902,23.960266
+43.675,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335975.396808291,0.0,2.4902,23.953278
+44.502,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335976.296566625,0.0,2.4902,23.94635
+45.327,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335977.097109625,0.0,2.4902,23.941467
+46.153,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335977.896753833,0.0,2.4902,23.938904
+46.979,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335978.796418958,0.0,2.4902,23.937439
+47.805,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335979.597313666,0.0,2.4902,23.930389
+48.63,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335980.397461708,0.0,2.4902,23.927124
+49.457,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335981.196900541,0.0,2.4902,23.917297
+50.282,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335982.096920875,0.0,2.4902,23.912964
+51.108,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335982.896622708,0.0,2.4902,23.80542
+51.934,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335983.6969055,0.0,2.4902,23.801331
+52.76,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335984.496825958,0.0,2.4902,23.800354
+53.584,32.5,PI,20.0,0.5,0.0,0.0,constant,40.0,10.0,100.0,,,1,22,0.4872434257285,0.19566755027076152,Measured slopes: S18.5 piecewise linear map,True,335985.396120916,0.0,2.4902,23.79837

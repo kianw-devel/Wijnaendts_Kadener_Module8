@@ -1,0 +1,113 @@
+{
+  "analysis_sha256": "a4fce10de33007a2b2145358708ea64c1d3e6504e57c6231770a19a0e701174d",
+  "common_fit": "constant + sine + cosine; no drift term",
+  "inputs": [
+    {
+      "path": "docs/stage_2/analysis_output/tec_metrics.csv",
+      "sha256": "ca18e94d5a224e8ebdbfa8620498b98e5f073b14ed02e57bfcecdd4201ee7d05"
+    },
+    {
+      "path": "docs/stage_2/analysis_output/input_snapshot_fbdf1eb4a069/raw.csv",
+      "sha256": "fbdf1eb4a069bc7ddfebf3ce366c346a11ae161f77a06412c773b9ca219d0002"
+    },
+    {
+      "path": "docs/stage_2/analysis_output/positive_settled_snapshot_4dd86998e4cc/raw.csv",
+      "sha256": "4dd86998e4cc4e57d7d06fffb30b737b51f9123f194d6c0f82496bd324e61a38"
+    },
+    {
+      "path": "docs/stage_3/feedforward/input_238d6ede6171/raw.csv",
+      "sha256": "238d6ede6171b5d7613ae5e7401061b59cf9be7c45e86340c9c98eb5d47fca9c"
+    },
+    {
+      "path": "docs/stage_3/p_only/input_9a34a284733d/raw.csv",
+      "sha256": "9a34a284733d9c1d048136babdaba534d782f423916cfa4d115c6ff948b70d6b"
+    },
+    {
+      "path": "docs/stage_3/pi_initial/input_4e304cab0e7d/raw.csv",
+      "sha256": "4e304cab0e7dbdd300c670476f974a86e36d480ef935fb35980ce0ea6d55939c"
+    },
+    {
+      "path": "docs/stage_3/pi_kp2/input_74fdf5a39d2a/raw.csv",
+      "sha256": "74fdf5a39d2a5ee659a3d18e4b34352b46e96670600289e9f5207464edb2d6ad"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/92f44d202829/raw.csv",
+      "sha256": "92f44d202829b735b2e0aa24ed365e51a631a2d2e2a272e20b93e7185e7aee6e"
+    },
+    {
+      "path": "docs/stage_3/tuning/all_trials.csv",
+      "sha256": "7cfaa6f1f0ef94baa8c75a40462ceb2a67c33244a2284c28f2c51451729533ad"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/c4c95db25c31/raw.csv",
+      "sha256": "c4c95db25c3149e42beb0121484fa6946c1c99ca0556cd6a6f63c9563166b891"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/7d3e2107c713/raw.csv",
+      "sha256": "7d3e2107c713c9e48837d7bb24cbecae7004543d7f94c5f54d6317ec99df5345"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/7d3e2107c713/raw.csv",
+      "sha256": "7d3e2107c713c9e48837d7bb24cbecae7004543d7f94c5f54d6317ec99df5345"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/4aea422a95cc/raw.csv",
+      "sha256": "4aea422a95cc83c420925b375b301285da5a4165ed4114154b4e8aa352cf739f"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/838d654abdff/raw.csv",
+      "sha256": "838d654abdff0b7a3335e346646d5d8cd3a7ba8bc9e02a5b8f5881c7d0bea614"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/838d654abdff/raw.csv",
+      "sha256": "838d654abdff0b7a3335e346646d5d8cd3a7ba8bc9e02a5b8f5881c7d0bea614"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/d0b36d14c73b/raw.csv",
+      "sha256": "d0b36d14c73b96daffec438dbce7863e052fbe0270e3e28843c8bc7d98dce0c3"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/d0b36d14c73b/raw.csv",
+      "sha256": "d0b36d14c73b96daffec438dbce7863e052fbe0270e3e28843c8bc7d98dce0c3"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/11f1ecea572a/raw.csv",
+      "sha256": "11f1ecea572a243952c3ab6a4158c69ba739482746d52aaa3c51639b41dd1423"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/11f1ecea572a/raw.csv",
+      "sha256": "11f1ecea572a243952c3ab6a4158c69ba739482746d52aaa3c51639b41dd1423"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/11f1ecea572a/raw.csv",
+      "sha256": "11f1ecea572a243952c3ab6a4158c69ba739482746d52aaa3c51639b41dd1423"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/8a555c08d981/raw.csv",
+      "sha256": "8a555c08d981c68a2d0f660e585f0b5030c0a1ebce62578e7ae61b14b989ae2c"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/8a555c08d981/raw.csv",
+      "sha256": "8a555c08d981c68a2d0f660e585f0b5030c0a1ebce62578e7ae61b14b989ae2c"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/614f96c5a2b6/raw.csv",
+      "sha256": "614f96c5a2b65c47994b815a236cac6771f2f6700ef520cdc47e1698734ef804"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/369c1f9bbf36/raw.csv",
+      "sha256": "369c1f9bbf36b47195e88ccabf35f981309de60a8b088b7971873a1dabf595ef"
+    },
+    {
+      "path": "docs/stage_3/tuning/inputs/92f44d202829/raw.csv",
+      "sha256": "92f44d202829b735b2e0aa24ed365e51a631a2d2e2a272e20b93e7185e7aee6e"
+    }
+  ],
+  "one_lump_parameters": {
+    "chi_h": 0.4872434257285,
+    "chi_c": 0.19566755027076152,
+    "tau_s": 97.0,
+    "ambient_C": 23.52
+  },
+  "simulation_method": "RK4 at 0.025 s, checked against 0.05 s (<1e-5 \u00b0C); final three periods of 3000 s"
+}

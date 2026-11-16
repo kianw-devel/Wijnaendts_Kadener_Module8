@@ -1,0 +1,18 @@
+period_s,kp,ki,sample_interval_s,mean_TEC_C,amplitude_ratio,phase_lag_deg,rms_tracking_error_C,saturation_fraction,peak_TEC_C,run,notes
+100,1,0,0.8589999999999804,30.274906263901023,0.11806875757485068,68.49969661921067,14.620150130132483,0.0,32.266693,run_20261111_110001_198761_manual_kp1_ki0p08.csv,Initial P-only; same Kp as initial PI; selected three-cycle interval
+100.0,1.0,0.08,0.8559999999999945,39.99679674451725,0.22584553062928103,117.64598681922602,12.706169378777552,0.0,44.893616,run_20261111_110907_257976_pi_kp1_ki0p08.csv,Three complete fitted cycles; approximate repeatability only
+100.0,2.0,0.08,0.8550000000000182,40.208246095064865,0.3115199330647106,91.0453648120024,11.913573322816,0.0,45.485992,run_20261111_113411_766330_manual_kp1_ki0p08.csv,Three complete fitted cycles; approximate repeatability only
+100.0,4.0,0.08,,,,,,0.0,44.7229,run_20261111_113411_766330_manual_kp1_ki0p08.csv,Pilot/transition: 0 complete fitted cycles; settled metrics unavailable
+100.0,4.0,0.08,0.8550000000000182,,,,,0.0,46.384857,run_20261111_114418_488750_pi_kp4_ki0p08.csv,Pilot/transition: 2 complete fitted cycles; settled metrics unavailable
+100.0,10.0,0.08,0.8590000000000373,,,,,0.0,50.158478,run_20261111_114810_665925_pi_kp10_ki0p08.csv,Pilot/transition: 0 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.08,0.8600000000000136,,,,,0.0,27.411285,run_20261111_114810_665925_pi_kp10_ki0p08.csv,Pilot/transition: 0 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.08,,,,,,0.0,27.735809,run_20261111_114945_582272_pi_kp20_ki0p08.csv,Pilot/transition: 0 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.08,0.8599999999999,,,,,0.0,53.466675,run_20261111_114945_582272_pi_kp20_ki0p08.csv,Pilot/transition: 1 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.2,,,,,,0.0,53.344757,run_20261111_115202_357289_pi_kp20_ki0p2.csv,Pilot/transition: 0 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.2,0.8599999999999,,,,,0.02586206896551724,54.106659,run_20261111_115202_357289_pi_kp20_ki0p2.csv,Pilot/transition: 1 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.8,,,,,,0.0,34.471161,run_20261111_115202_357289_pi_kp20_ki0p2.csv,Pilot/transition: 0 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.8,,,,,,0.0,35.211731,run_20261111_115526_360169_pi_kp20_ki0p8.csv,Pilot/transition: 0 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.8,0.8599999999999,,,,,0.0,56.139648,run_20261111_115526_360169_pi_kp20_ki0p8.csv,"Pilot/transition: 0 complete fitted cycles; settled metrics unavailable; recorded TEC reached/exceeded host 56 °C threshold, inspect stop events"
+100.0,20.0,0.8,0.8600000000001273,,,,,0.0136986301369863,56.285614,run_20261111_115617_751403_pi_kp20_ki0p8.csv,"Pilot/transition: 1 complete fitted cycles; settled metrics unavailable; recorded TEC reached/exceeded host 56 °C threshold, inspect stop events"
+100.0,20.0,0.6,0.86200000000008,,,,,0.8333333333333334,51.308502,run_20261111_115835_352431_pi_kp20_ki0p6.csv,Pilot/transition: 0 complete fitted cycles; settled metrics unavailable
+100.0,20.0,0.5,0.8610000000001037,39.96744277852605,0.9941934952783067,19.278509731775358,3.77616672078049,0.0,55.998871,run_20261111_115842_877238_pi_kp20_ki0p5.csv,Three complete fitted cycles; approximate repeatability only; selected 100 s gains; essentially no headroom below 56 °C

@@ -1,0 +1,3 @@
+check,value
+300 s equal-branch analytical versus RK4 maximum error (°C),2.2026824808563106e-13
+300 s unequal-branch step-halving maximum difference (°C),2.3447910280083306e-13

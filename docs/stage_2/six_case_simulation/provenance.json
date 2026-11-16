@@ -1,0 +1,12 @@
+{
+  "analysis_sha256": "0768459744a2401723fcbaee8b182ce29662cf03fd70b627b22cd3e15063c23d",
+  "parameters": {
+    "room_C": 22.0,
+    "initial_C": 22.0,
+    "tau_s": 80.0,
+    "chi_h": 0.46,
+    "ub_pwm": 50.0
+  },
+  "method": "RK4 0.05 s, checked at 0.025 s; independent mean/fundamental/phase checks",
+  "experimental_reference_sha256": "ca18e94d5a224e8ebdbfa8620498b98e5f073b14ed02e57bfcecdd4201ee7d05"
+}

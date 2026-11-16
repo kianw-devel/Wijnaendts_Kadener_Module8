@@ -1,0 +1,2 @@
+mode,period_s,Ta_C,Tb_C,window_start_s,window_end_s,complete_cycles,points,mean_TEC_C,mean_error_setpoint_minus_TEC_C,amplitude_C,amplitude_ratio,phase_lag_rad,phase_lag_s,rms_tracking_error_C,rms_sine_fit_residual_C,pwm_min,pwm_max,saturated_fraction,median_sample_interval_s
+P_ONLY,100,40,14,2240.893,2540.893,3,347,38.325745659212586,1.6729887579250724,12.103252060144492,0.8645593008452043,0.3165032976100819,5.037306431952979,3.616663559796191,0.2834763447231522,-171.0,175.0,0.0,0.8640000000000327

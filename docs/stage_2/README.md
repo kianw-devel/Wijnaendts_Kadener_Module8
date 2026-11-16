@@ -117,3 +117,11 @@ The user identified the file documented in the [S18.4 pilot report](positive_onl
 ## Reduced-amplitude S18.4 comparison
 
 The [positive-only comparison](positive_only/README.md) uses ua=30, ub=10 PWM at 100 s, with the final two complete approximately repeatable TEC cycles. The earlier cutoff pilot is preserved separately.
+
+## Updated S18.4 tables
+
+See the [updated comparison](updated_comparison/README.md) for the new table definitions and remaining requirements.
+
+## Revised 100/200/300 s protocol
+
+The [six-case simulation and revised experimental table](six_case_simulation/README.md) use the new supplied parameters and periods. Missing 300 s raw-PWM data and the earlier 200 s settling limitation are explicit; the 500 s run is not substituted.

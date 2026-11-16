@@ -1,0 +1,4 @@
+period_s,mean_minus_room_C,amplitude_C,phase_lag_deg,status
+100,6.567816597480903,4.127957453841515,74.68795257971317,approximately repeatable TEC; not certified for all six sensors
+200,6.734953464550266,7.212888073359226,55.276688714535425,limited repeatability; period-transition influence
+300,,,,Missing zero-centered raw-PWM measurement; PI run does not substitute

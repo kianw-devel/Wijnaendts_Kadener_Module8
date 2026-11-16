@@ -23,3 +23,7 @@ The amplitude reduction is a documented revision permitted by the instructions. 
 Save actual gains/settings, all raw records/events, cycle checks, tracking fits and metrics after acquisition. No 200 s measurement or safe-tracking claim is made by this preparation.
 
 Reproduce: `python3 python/analysis/prepare_stage3_200s.py`.
+
+## Acquired result
+
+The [recorded 200 s result](results/README.md) used **Tb=14 °C**, not the original 15 °C plan above. It retains the first three complete cycles at the user’s request and documents startup in cycle 1. See the attempt log for the earlier 16 °C cutoff trials.

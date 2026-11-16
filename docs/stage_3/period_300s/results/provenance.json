@@ -1,0 +1,10 @@
+{
+  "source": "python/run_data/run_20261116_105553_476894_pi_kp20_ki0p5.csv",
+  "snapshot": "input_29030ca02ff7",
+  "raw_sha256": "29030ca02ff790f0271abe0693ef4e2a04b7c3e88302912c6f56a9b5eca44be9",
+  "analysis_sha256": "585443147574b9dbeef50af018791b2e822c3a0ea136e1ef2698ee1af3c07976",
+  "selected_window_s": [
+    56.067,
+    956.067
+  ]
+}

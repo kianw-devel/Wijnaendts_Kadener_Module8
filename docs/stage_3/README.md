@@ -36,3 +36,31 @@ See the [all-trial audit and final Kp=20, Ki=0.5 comparison](tuning/README.md), 
 ## Next period pilot
 
 [200 s PI pilot settings](period_200s/README.md): start with Kp=20, Ki=0.5; reduce Tb to 15 °C for nominal temperature headroom. This revises the common-drive comparison; earlier Tb=16 °C results remain tuning evidence.
+
+## Updated S18.5–S18.8 tables
+
+See the [updated comparison](updated_comparison/README.md) for the new table definitions and remaining requirements.
+
+## Recorded 200 s PI
+
+[First-three-cycle result](period_200s/results/README.md): Kp=20, Ki=0.5, Ta=40 °C, Tb=14 °C. Startup in cycle 1 is retained and labeled. Future selections use the first three repeatable cycles, without routinely waiting for additional cycles.
+
+## Recorded 300 s PI
+
+[First-three-cycle result](period_300s/results/README.md): Kp=20, Ki=0.5, Ta=40 °C, Tb=14 °C. Cycle 1 includes startup and brief positive PWM saturation.
+
+## 100 s feedforward at revised amplitude
+
+[Revised feedforward result](feedforward_tb14/README.md): Ta=40 °C, Tb=14 °C; earliest approximately repeatable interval is cycles 3–5, with residual mean drift documented.
+
+## 100 s P-only at revised amplitude
+
+[Revised P-only result](p_only_tb14/README.md): Ta=40 °C, Tb=14 °C; earliest approximately repeatable interval is cycles 1–3.
+
+## 100 s PI at revised amplitude
+
+[Revised PI result](pi_tb14/README.md): Ta=40 °C, Tb=14 °C; earliest approximately repeatable interval is cycles 2–4.
+
+## Matching revised-amplitude comparison
+
+[Feedforward/P/PI comparison at Tb=14 °C](comparison_tb14/README.md), with period comparison and documented startup/drift limitations.
