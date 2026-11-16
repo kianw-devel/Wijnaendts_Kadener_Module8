@@ -1,0 +1,7 @@
+{
+  "raw_sha256": "699c2fd98f6d99121264934e4e3aec7a7e509d0eae3671d579da4e68288f0582",
+  "events_sha256": "3b7df9f41390ff5ddc52f28b2179d614415104f6098a3f6c97fd4d95108d98de",
+  "analysis_sha256": "c6b2ebd6f4f07b579caf5215f8387ec8c7c8563e261196b066faf4c5534cef3c",
+  "input_snapshot": "docs/stage_2/analysis_output/positive_pilot_snapshot_699c2fd98f6d",
+  "recorded_GUI_sha256": "f72196d680395f4a2102f1e060f932cc9e82a6e3e43dd6bebb8eaa2973de6dde"
+}

@@ -1,0 +1,2 @@
+file,step,kp,ki,period_s,records,active_span_s,peak_TEC_C,min_TEC_C,pwm_min,pwm_max,saturation_fraction,safety_states,fit_cycles,mean_TEC_C,amplitude_C,amplitude_ratio,phase_lag_s,rms_tracking_error_C,fit_rms_C,status
+run_20261111_115842_877238_pi_kp20_ki0p5.csv,10,20.0,0.5,100.0,496,426.1700000000001,55.998871,23.773743,-251.0,168.0,0.0,OK,3,39.96744277852605,15.906409575841005,0.9941934952783067,5.355141592159822,3.77616672078049,0.09118718562087542,last complete cycles; settling not independently certified

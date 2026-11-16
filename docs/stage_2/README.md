@@ -48,6 +48,23 @@ Excursions use the observed extrema within the fitted window and its midpoint me
 
 ![100 s measured response and fit](figures/period_100s.png)
 
+## Why the means are above room temperature
+
+**Zero-centered PWM:** zero average PWM does not mean zero average heating. Our measured heating susceptibility (χh ≈ 0.487 °C/PWM) is about **2.49 times** the cooling susceptibility (χc ≈ 0.196 °C/PWM). Equal positive and negative PWM therefore produce a net warming bias. This explains why all three fitted means are about **30–31 °C**, above the **23.52 °C** ambient estimate.
+
+For the piecewise one-lump model, averaging a complete settled cycle gives
+
+```math
+\overline T-T_{\rm room}=\langle\chi(u)u\rangle
+=\frac{u_b}{\pi}(\chi_h-\chi_c)>0.
+```
+
+With ub=50, this simplified model predicts a mean rise of about **4.64 °C**, independent of period. The measured rises are about **6.57–7.12 °C**. The direction of the shift agrees, but its size does not match exactly: the historical susceptibilities may change with the attached rod and operating temperature, the ambient is an estimate, and some retained cycles still contain startup/drift.
+
+**Positive-only PWM:** ua=30 and ub=10 give **20–40 PWM**, so heating remains positive throughout the cycle. Its nonzero mean command intentionally raises the mean temperature. The fitted mean is **38.65 °C**; the constant-heating-gain model predicts Troom + χh ua. The positive-only run also has a different amplitude and operating temperature, so it is not a comparison of polarity reversal alone.
+
+The ideal equal-susceptibility, zero-centered model below returns to a mean equal to room temperature. Its assumption χh=χc is why it cannot reproduce the measured positive mean shift.
+
 ## Equal-susceptibility derivation and checks
 
 For the required illustrative equal-branch model take χh = χc = χ = 0.23 °C/PWM, τth = 80 s, and ub = 50 PWM. The common χ is chosen explicitly from the supplied default cooling magnitude; it is not claimed to represent both measured branches. The period is distinct from τth.
@@ -90,5 +107,13 @@ The dotted refined predictions use historical measured χh = 0.4872434 and χc =
 
 - [TEC metrics](analysis_output/tec_metrics.csv), [all-six sensor fits](analysis_output/six_sensor_metrics.csv), [residuals](analysis_output/fit_residuals.csv), [segments](analysis_output/segments.csv), and [provenance hashes](analysis_output/provenance.json).
 - Reproduce this exact snapshot with `python3 python/analysis/analyze_stage2.py --snapshot docs/stage_2/analysis_output/input_snapshot_fbdf1eb4a069` from the repository root (NumPy, SciPy and Matplotlib required). The snapshot is a byte-for-byte raw copy; the live logger may append to the original without changing this analysis input.
-- **S18.4 positive-only PWM has not been acquired in this recording.** It still needs ua > ub > 0, adjustment of ua toward mean TEC ≈40 °C, and comparison of mean/amplitude/phase/symmetry/distortion. No values or result are invented for it.
+- **S18.4:** the user identified the positive-only file. It contains about 51 s of active heating followed by a longer stopped/cooling record; output stopped before one full cycle after reaching the Python 56 °C threshold. See the [positive-only pilot report](positive_only/cutoff_pilot.md). A later reduced-amplitude TEC comparison is saved below.
 - A repeated complete 500 s cycle is needed if settled-repeatability evidence is required for that period. Preserve this pilot even if a further run is acquired.
+
+## Positive-only pilot
+
+The user identified the file documented in the [S18.4 pilot report](positive_only/cutoff_pilot.md). The long stopped/cooling record is retained separately from the approximately 51 s active-drive interval. The updated S18.4 instructions use the 100 s baseline and matching ub where safe, explicitly allowing a documented amplitude reduction for safety.
+
+## Reduced-amplitude S18.4 comparison
+
+The [positive-only comparison](positive_only/README.md) uses ua=30, ub=10 PWM at 100 s, with the final two complete approximately repeatable TEC cycles. The earlier cutoff pilot is preserved separately.

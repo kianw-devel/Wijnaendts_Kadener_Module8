@@ -17,7 +17,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 
 
 # ---------- Settings to change before running ----------
-SERIAL_PORT = "/dev/ttyACM0"  # Change to your Arduino's serial port
+SERIAL_PORT = "/dev/cu.usbmodem101"  # Change to your Arduino's serial port
 BAUD_RATE = 9600
 WINDOW_DURATION_SECONDS = 600.0
 UPDATE_INTERVAL_MILLISECONDS = 100
@@ -121,6 +121,14 @@ def sine_setpoint(time_s, origin_s, mean_c, amplitude_c, period_s):
     return mean_c + amplitude_c * math.sin(2 * math.pi * (time_s - origin_s) / period_s)
 
 
+def slope_feedforward(setpoint, ambient, heat, cool):
+    """S18.5: invert measured static slopes; negative PWM uses cooling gain."""
+    if not all(math.isfinite(v) for v in (setpoint, ambient, heat, cool)) or min(heat, cool) <= 0:
+        raise ValueError("Room temperature must be finite and susceptibilities positive.")
+    raw = (setpoint - ambient) / heat
+    return compensate_cooling(raw, heat / cool)
+
+
 def read_feedforward_curve(path):
     """Load measured equilibrium temperature vs signed applied PWM.
 
@@ -187,7 +195,7 @@ class TemperatureWindow(QtWidgets.QMainWindow):
         self.wave_amplitude_c = 10.0
         self.wave_period_s = 100.0
         self.feedforward_points = None
-        self.feedforward_source = "No measured curve loaded"
+        self.feedforward_source = "Measured slopes: S18.5 piecewise linear map"
         self.last_valid_host_time = None
         self.output_stopped = True
         self.segment_id = 0
@@ -326,12 +334,12 @@ class TemperatureWindow(QtWidgets.QMainWindow):
             ("Measured cooling χ (°C/PWM)", self.cooling_chi_input),
         ):
             wave_layout.addRow(label, widget)
-        self.load_curve_button = QtWidgets.QPushButton("Load measured steady-state curve CSV")
+        self.load_curve_button = QtWidgets.QPushButton("Load optional curve CSV (archival; slope map remains active)")
         self.load_curve_button.clicked.connect(self.load_feedforward_curve)
         wave_layout.addRow(self.load_curve_button)
         for widget in (self.heating_chi_input, self.cooling_chi_input):
             widget.editingFinished.connect(self.compensation_changed)
-        self.curve_label = QtWidgets.QLabel("No measured curve loaded")
+        self.curve_label = QtWidgets.QLabel("Feedforward uses measured χh and χc; curve file not required (S18.5).")
         self.curve_label.setWordWrap(True)
         wave_layout.addRow(self.curve_label)
         self.wave_status = QtWidgets.QLabel("Prepared reduced pilot: 30–50 °C, 100 s. Historical curve requires apparatus verification; output stopped.")
@@ -597,7 +605,7 @@ class TemperatureWindow(QtWidgets.QMainWindow):
         elif self.wave_running:
             if mode == "Open-loop feedforward" and not self.feedforward_ready():
                 self.stop_output()
-                self.wave_status.setText("Feedforward unavailable: load a measured steady-state curve.")
+                self.wave_status.setText("Feedforward unavailable: check measured slopes and room temperature.")
         self.segment_id += 1
         self.log_event("controller_mode_changed")
 
@@ -966,7 +974,12 @@ class TemperatureWindow(QtWidgets.QMainWindow):
         return heat / cool
 
     def feedforward_ready(self):
-        return self.feedforward_points is not None
+        try:
+            slope_feedforward(self.setpoint, float(self.ambient_input.text()),
+                              float(self.heating_chi_input.text()), float(self.cooling_chi_input.text()))
+            return True
+        except ValueError:
+            return False
 
     def load_feedforward_curve(self):
         path, _ = QtWidgets.QFileDialog.getOpenFileName(self, "Measured steady-state curve", "", "CSV (*.csv)")
@@ -1013,10 +1026,11 @@ class TemperatureWindow(QtWidgets.QMainWindow):
                 raise ValueError("Room temperature must be finite and susceptibilities positive.")
             if self.control_mode.currentText() == "Open-loop feedforward":
                 if not self.feedforward_ready():
-                    raise ValueError("Load the measured steady-state curve before the open-loop trial.")
-                if self.feedforward_points is not None:
-                    invert_curve(self.feedforward_points,mean-amplitude)
-                    invert_curve(self.feedforward_points,mean+amplitude)
+                    raise ValueError("Check measured slopes and room temperature before the open-loop trial.")
+                for endpoint in (mean-amplitude, mean+amplitude):
+                    if abs(slope_feedforward(endpoint, ambient, heat, cool)) > PWM_LIMIT:
+                        raise ValueError("Predicted feedforward exceeds the PWM limit; revise drive settings.")
+                self.feedforward_source = "Measured slopes: S18.5 piecewise linear map"
         except ValueError as error:
             QtWidgets.QMessageBox.warning(self,"Cannot start sine",str(error))
             return
@@ -1054,12 +1068,11 @@ class TemperatureWindow(QtWidgets.QMainWindow):
         self.send_control_command(abs(int(self.applied_output)), direction)
 
     def update_feedforward_control(self):
-        """Invert equilibrium T(u), without adding P or I feedback."""
+        """Use the measured slope map without P or I temperature feedback."""
         try:
-            if self.feedforward_points is not None:
-                requested = invert_curve(self.feedforward_points,self.setpoint)
-            else:
-                raise ValueError("Feedforward source is unavailable.")
+            requested = slope_feedforward(self.setpoint, float(self.ambient_input.text()),
+                                          float(self.heating_chi_input.text()),
+                                          float(self.cooling_chi_input.text()))
         except ValueError as error:
             self.stop_output()
             self.wave_status.setText(str(error))

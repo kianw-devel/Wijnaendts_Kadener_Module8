@@ -1,0 +1,9 @@
+{
+  "source": "python/run_data/run_20261111_100557_752321_heating_only pwm sine_kp1_ki0p08.csv",
+  "snapshot": "docs/stage_2/analysis_output/positive_settled_snapshot_4dd86998e4cc",
+  "raw_sha256": "4dd86998e4cc4e57d7d06fffb30b737b51f9123f194d6c0f82496bd324e61a38",
+  "analysis_sha256": "83fa480b38f602b854d03cd0667646c754a7fffface2b454aa7e5fafb67b0aba",
+  "window_start_s": 1163.004,
+  "window_end_s": 1363.004,
+  "selection": "Last two complete 100 s cycles; descriptive TEC repeatability, not all-sensor stationarity"
+}

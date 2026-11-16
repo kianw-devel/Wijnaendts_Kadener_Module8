@@ -1,0 +1,7 @@
+{
+  "source": "python/run_data/run_20261111_104438_513203_manual_kp1_ki0p08.csv",
+  "raw_sha256": "238d6ede6171b5d7613ae5e7401061b59cf9be7c45e86340c9c98eb5d47fca9c",
+  "snapshot": "input_238d6ede6171",
+  "analysis_sha256": "bf955753750cc20edf988c111829c227b9b9cc3268bc786e18128a2564582344",
+  "selection": "Cycles 5\u20137, approximately periodic TEC with residual mean drift"
+}

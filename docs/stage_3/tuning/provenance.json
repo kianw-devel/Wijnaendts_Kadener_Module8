@@ -1,0 +1,69 @@
+{
+  "inputs": [
+    {
+      "file": "python/run_data/run_20261111_110907_257976_pi_kp1_ki0p08.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/c4c95db25c31",
+      "raw_sha256": "c4c95db25c3149e42beb0121484fa6946c1c99ca0556cd6a6f63c9563166b891",
+      "events_sha256": "0683b7e3420d8c46e72109877805610d885fb65cdcfa90f1472ef74085178322"
+    },
+    {
+      "file": "python/run_data/run_20261111_113411_766330_manual_kp1_ki0p08.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/7d3e2107c713",
+      "raw_sha256": "7d3e2107c713c9e48837d7bb24cbecae7004543d7f94c5f54d6317ec99df5345",
+      "events_sha256": "ea7a2c7a9e8eb2aef6a3502f85e0763d3971de99a876f141e58d8a12730879b5"
+    },
+    {
+      "file": "python/run_data/run_20261111_114418_488750_pi_kp4_ki0p08.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/4aea422a95cc",
+      "raw_sha256": "4aea422a95cc83c420925b375b301285da5a4165ed4114154b4e8aa352cf739f",
+      "events_sha256": "1ce06466e8157a291047ef109622779541ecb7ffccb75f9a5cb5e50ce0e9570c"
+    },
+    {
+      "file": "python/run_data/run_20261111_114810_665925_pi_kp10_ki0p08.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/838d654abdff",
+      "raw_sha256": "838d654abdff0b7a3335e346646d5d8cd3a7ba8bc9e02a5b8f5881c7d0bea614",
+      "events_sha256": "77f3d9eea56bf7bbe9163a461ba581c34b45ae6a4e2eaaab118c3df232fb98e4"
+    },
+    {
+      "file": "python/run_data/run_20261111_114945_582272_pi_kp20_ki0p08.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/d0b36d14c73b",
+      "raw_sha256": "d0b36d14c73b96daffec438dbce7863e052fbe0270e3e28843c8bc7d98dce0c3",
+      "events_sha256": "5773201ed7d16cb7604cc312f248b7b78765d11e62c2fcd03f3f91d5f84fff62"
+    },
+    {
+      "file": "python/run_data/run_20261111_115202_357289_pi_kp20_ki0p2.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/11f1ecea572a",
+      "raw_sha256": "11f1ecea572a243952c3ab6a4158c69ba739482746d52aaa3c51639b41dd1423",
+      "events_sha256": "540aca10d998b41ebf5f5823211361a91af5bafd92f896689a0142c33caf570f"
+    },
+    {
+      "file": "python/run_data/run_20261111_115526_360169_pi_kp20_ki0p8.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/8a555c08d981",
+      "raw_sha256": "8a555c08d981c68a2d0f660e585f0b5030c0a1ebce62578e7ae61b14b989ae2c",
+      "events_sha256": "eb53d28571657eb3797d6671e11d19934e567d07a147894e8d562fdef1d6c9b9"
+    },
+    {
+      "file": "python/run_data/run_20261111_115617_751403_pi_kp20_ki0p8.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/614f96c5a2b6",
+      "raw_sha256": "614f96c5a2b65c47994b815a236cac6771f2f6700ef520cdc47e1698734ef804",
+      "events_sha256": "85599f2b64213fe3f12e320f958efe4cf13c20b113929c0ff77b17c0149fdae8"
+    },
+    {
+      "file": "python/run_data/run_20261111_115835_352431_pi_kp20_ki0p6.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/369c1f9bbf36",
+      "raw_sha256": "369c1f9bbf36b47195e88ccabf35f981309de60a8b088b7971873a1dabf595ef",
+      "events_sha256": "3fefed5fa7ffad0ad56561e236a9bc4cefd7c2fdebcd559d058c452035d6c580"
+    },
+    {
+      "file": "python/run_data/run_20261111_115842_877238_pi_kp20_ki0p5.csv",
+      "snapshot": "docs/stage_3/tuning/inputs/92f44d202829",
+      "raw_sha256": "92f44d202829b735b2e0aa24ed365e51a631a2d2e2a272e20b93e7185e7aee6e",
+      "events_sha256": "442338465bf3955160a0e5ea9c4f4a050e11e9642abca7e430e10f2c0d2c287b"
+    }
+  ],
+  "analysis_sha256": "0847015584ea88045790a4f584f41449c13aa1fe46f7c2294d8c91498a376567",
+  "selected_window_s": [
+    1570.18,
+    1870.18
+  ]
+}

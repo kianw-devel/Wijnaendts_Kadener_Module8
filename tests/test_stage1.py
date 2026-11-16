@@ -58,6 +58,13 @@ class Stage1(unittest.TestCase):
         self.assertEqual(row['time_ms'],'1000')
         self.assertEqual(row['setpoint_C'],'nan')
         self.assertEqual(self.w.sensor_temperatures['rod4_C'][-1],23.4)
+    def test_slope_feedforward(self):
+        self.assertAlmostEqual(gui.slope_feedforward(40, 24, .5, .2), 32)
+        self.assertAlmostEqual(gui.slope_feedforward(20, 24, .5, .2), -20)
+        self.assertEqual(gui.slope_feedforward(24, 24, .5, .2), 0)
+        with self.assertRaises(ValueError):
+            gui.slope_feedforward(40, 24, 0, .2)
+
     def test_diagnostics_and_bounds(self):
         for mode,ua,ub in [('Raw PWM sine',40,10),('Heating-only PWM sine',40,10)]:
             vals=[gui.diagnostic_pwm(mode,t,100,ua,ub) for t in (0,25,50,75)]
