@@ -1,127 +1,138 @@
 # Stage 2: Uncompensated sinusoidal PWM
 
-## Recorded settings and source
+## S18.3: Zero-centered experiment
 
-The instructor-directed zero-centered trial used **ua = 0**, **ub = 50 PWM**, and periods **500, 200, then 100 s**. These replace the earlier suggested 100-PWM starting amplitude. The earlier ub = 100 pilot is separate and is not pooled into this comparison.
+Applied command: u(t) = 50 sin(2πt/period) PWM counts, with ua=0 and no feedback or heating/cooling compensation. All six temperatures and applied signed PWM are preserved in the raw files. Positive PWM heats; negative PWM cools.
 
-Raw record: [CSV](../../python/run_data/run_20261109_111119_352877_manual_kp1_ki0p08.csv). Keep its matching [command log](../../python/run_data/run_20261109_111119_352877_manual_kp1_ki0p08_commands.csv) and [events](../../python/run_data/run_20261109_111119_352877_manual_kp1_ki0p08_events.jsonl). Raw data remain unchanged. All analyzed running segments report safety OK.
+| Period (s) | Mean − room (°C) | Fundamental amplitude (°C) | Phase lag relative to applied PWM (°) | Selected evidence |
+|---:|---:|---:|---:|---|
+| 100 | 6.568 | 4.128 | 74.688 | [November 9, cycles 3–4](figures/period_100s.png) |
+| 200 | 6.661 | 6.753 | 59.364 | [November 18, cycles 2–4](200s_repeatability/README.md) |
+| 300 | 6.271 | 8.638 | 49.827 | [November 18, cycles 2–4](300s_repeatability/README.md) |
 
-Analysis ambient: **23.52 °C**, the user-approved six-sensor baseline estimate. The GUI event log records **22 °C** for these segments; that original metadata is retained. The apparatus was warmer at the start of this file, so 23.52 °C is an assumed reference, not a fresh independent ambient measurement. Sine-fit amplitude and phase do not depend on subtracting this constant.
+The 100 s reference is the earlier six-sensor ambient estimate of 23.52 °C; the new 200/300 s files log 22 °C. These are not independently verified room measurements. The 100 s historical fit includes linear drift; the 200/300 s fits use a constant plus sine and cosine. The new intervals are approximately repeatable TEC cycles with small remaining mean drift, not a claim that every rod channel has reached a settled periodic state.
 
-## Temperature and applied PWM history
+![200 s measured temperature, PWM and residual](200s_repeatability/200s_fit.png)
 
-![Complete six-temperature record](figures/01_complete_history.png)
+![300 s measured temperature, PWM and residual](300s_repeatability/300s_fit.png)
 
-## Fitted TEC response
+Temperature amplitude increases from 4.13 to 6.75 to 8.64 °C as period increases. Constant PWM amplitude therefore does **not** produce constant temperature amplitude. Phase lag in degrees decreases at longer periods. Unequal heating/cooling response produces unequal excursions and departures from a sine wave.
 
-Fit at the known drive frequency: T = c + d(t − tmid) + a sin(ωt) + b cos(ωt). Report B = sqrt(a²+b²), phase = atan2(b,a), and lag = phase(PWM) − phase(TEC), wrapped to (−π,π]. Fit applied signed PWM at the same times. Mean c is evaluated at the selected window midpoint; d is a separate linear-drift estimate. Values are descriptive fits, not validated steady-state parameter estimates or total uncertainty bounds.
+## Six-case one-lump simulation
 
-Use the last complete cycle at 500 and 200 s and the last two complete cycles at 100 s. The event log supplies the phase origin. Small edge gaps up to two median sample intervals are tolerated; gaps over 5 s reject a cycle. No startup samples are deleted from the raw record or full-history plot.
+Supplied model settings: room and initial temperature 22 °C, thermal relaxation time 80 s, χh=0.46 °C/PWM, ua=0 and ub=50 PWM. These are offline numerical solutions of the same one-lump equation; they are not course-GUI exports.
 
-| Period (s) | Retained cycles | TEC mean (°C) | Fundamental B (°C) | Lag (rad) | Lag (s) | Drift (°C/min) | Fit RMS (°C) |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 100 | 3–4 | 30.088 | 4.128 | 1.304 | 20.75 | +0.040 | 0.310 |
-| 200 | 2–2 | 30.255 | 7.213 | 0.965 | 30.71 | +0.594 | 0.416 |
-| 500 | 1–1 | 30.640 | 11.373 | 0.604 | 48.05 | +0.106 | 0.841 |
+| Period (s) | χc (°C/PWM) | Mean − room (°C) | Fundamental amplitude (°C) | Phase lag (°) | Residual amplitude (°C) |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 0.23 | 3.6606 | 3.3658 | 78.748 | 0.23975 |
+| 100 | 0.46 | 0.0000 | 4.4878 | 78.748 | 0.00000 |
+| 200 | 0.23 | 3.6606 | 6.3773 | 68.303 | 0.47328 |
+| 200 | 0.46 | 0.0000 | 8.5031 | 68.303 | 0.00000 |
+| 300 | 0.23 | 3.6606 | 8.8405 | 59.170 | 0.69518 |
+| 300 | 0.46 | 0.0000 | 11.7874 | 59.170 | 0.00000 |
 
-| Period (s) | Excursion above fitted mean (°C) | Below fitted mean (°C) | Harmonic distortion estimate (%) |
-|---:|---:|---:|---:|
-| 100 | 4.475 | 3.951 | 10.80 |
-| 200 | 7.532 | 6.355 | 10.48 |
-| 500 | 12.307 | 10.195 | 13.28 |
+![Aligned simulated PWM, temperature and residual](six_case_simulation/300s_aligned_branch_comparison.png)
 
-Excursions use the observed extrema within the fitted window and its midpoint mean; drift/startup can contribute to their inequality. The distortion estimate is sqrt(B2²+B3²)/B1 from a separate three-harmonic-plus-drift fit. With one transient cycle this is descriptive, not a clean steady harmonic measurement.
+At fixed period, equalizing χc and χh removes the mean shift and even-harmonic distortion, increases the fundamental amplitude, and leaves fundamental phase lag unchanged. At fixed susceptibilities, longer periods increase amplitude and decrease phase lag; the ideal mean shift is independent of period. Unequal-branch residuals repeat twice per PWM cycle.
 
-### Settling limits
+## Why the mean is above room temperature
 
-**500 s:** only one complete cycle was captured before changing period. It includes startup, so settling and repeatability cannot be established. **200 s:** two complete cycles were captured, with a change in mean between them; only the later complete cycle is fitted. **100 s:** later TEC cycles are approximately repeatable, but this does not certify a settled six-sensor profile. No numerical settling criterion was declared before this acquisition; no new threshold is retroactively presented as a pass. [Cycle-by-cycle fits](analysis_output/cycle_comparison.csv) retain the evidence.
-
-### 500 s trial
-
-![500 s measured response and fit](figures/period_500s.png)
-
-### 200 s trial
-
-![200 s measured response and fit](figures/period_200s.png)
-
-### 100 s trial
-
-![100 s measured response and fit](figures/period_100s.png)
-
-## Why the means are above room temperature
-
-**Zero-centered PWM:** zero average PWM does not mean zero average heating. Our measured heating susceptibility (χh ≈ 0.487 °C/PWM) is about **2.49 times** the cooling susceptibility (χc ≈ 0.196 °C/PWM). Equal positive and negative PWM therefore produce a net warming bias. This explains why all three fitted means are about **30–31 °C**, above the **23.52 °C** ambient estimate.
-
-For the piecewise one-lump model, averaging a complete settled cycle gives
+Zero mean PWM does not imply zero mean thermal forcing. The measured heating susceptibility is about 2.49 times the cooling susceptibility, so equal positive and negative commands produce net warming. In the sign-dependent model,
 
 ```math
-\overline T-T_{\rm room}=\langle\chi(u)u\rangle
-=\frac{u_b}{\pi}(\chi_h-\chi_c)>0.
+\chi(u)u=\frac{u_b}{2}(\chi_h+\chi_c)\sin(\omega t)
++\frac{u_b}{2}(\chi_h-\chi_c)|\sin(\omega t)|.
 ```
 
-With ub=50, this simplified model predicts a mean rise of about **4.64 °C**, independent of period. The measured rises are about **6.57–7.12 °C**. The direction of the shift agrees, but its size does not match exactly: the historical susceptibilities may change with the attached rod and operating temperature, the ambient is an estimate, and some retained cycles still contain startup/drift.
-
-**Positive-only PWM:** ua=30 and ub=10 give **20–40 PWM**, so heating remains positive throughout the cycle. Its nonzero mean command intentionally raises the mean temperature. The fitted mean is **38.65 °C**; the constant-heating-gain model predicts Troom + χh ua. The positive-only run also has a different amplitude and operating temperature, so it is not a comparison of polarity reversal alone.
-
-The ideal equal-susceptibility, zero-centered model below returns to a mean equal to room temperature. Its assumption χh=χc is why it cannot reproduce the measured positive mean shift.
-
-## Equal-susceptibility derivation and checks
-
-For the required illustrative equal-branch model take χh = χc = χ = 0.23 °C/PWM, τth = 80 s, and ub = 50 PWM. The common χ is chosen explicitly from the supplied default cooling magnitude; it is not claimed to represent both measured branches. The period is distinct from τth.
-
-For $\theta=T-T_{\rm room}$, $\tau_{\rm th}\dot\theta+\theta=\chi u_b\sin(\omega t)$. Substitute $\theta_p=a\sin(\omega t)+b\cos(\omega t)$:
+Averaging the settled energy balance gives
 
 ```math
-a-\omega\tau_{\rm th}b=\chi u_b,\qquad b+\omega\tau_{\rm th}a=0.
-a=\frac{\chi u_b}{1+(\omega\tau_{\rm th})^2},\qquad b=-\frac{\chi u_b\omega\tau_{\rm th}}{1+(\omega\tau_{\rm th})^2}.
+\overline T-T_{\rm room}=\frac{u_b(\chi_h-\chi_c)}{\pi}.
+```
+
+Historical measured slopes predict about 4.64 °C warming at ub=50; measured rises are about 6.3–6.7 °C. The model reproduces the warming direction and frequency trends, but historical gains, attached-rod dynamics, ambient uncertainty and remaining drift limit quantitative agreement.
+
+## Equal-susceptibility derivation
+
+Conservation of energy gives
+
+```math
+C\frac{dT}{dt}=P_u u-H(T-T_{\rm room}).
+```
+
+Divide by H and define τth=C/H, χ=Pu/H and θ=T−Troom. For u=ub sin(ωt),
+
+```math
+\tau_{\rm th}\dot\theta+\theta=\chi u_b\sin(\omega t).
+```
+
+Take θp=a sin(ωt)+b cos(ωt). Substitution gives
+
+```math
+(a-\omega\tau_{\rm th}b)\sin(\omega t)
++(b+\omega\tau_{\rm th}a)\cos(\omega t)
+=\chi u_b\sin(\omega t).
+```
+
+Matching coefficients and solving,
+
+```math
+b=-\omega\tau_{\rm th}a,\qquad
+ a=\frac{\chi u_b}{1+(\omega\tau_{\rm th})^2},\qquad
+ b=-\frac{\chi u_b\omega\tau_{\rm th}}{1+(\omega\tau_{\rm th})^2}.
+```
+
+Adding the homogeneous solution and imposing T(0)=Troom gives
+
+```math
+T(t)=T_{\rm room}+B\sin(\omega t-\delta)+D e^{-t/\tau_{\rm th}},
 ```
 
 ```math
-T(t)=T_{\rm room}+\frac{\chi u_b}{\sqrt{1+(\omega\tau_{\rm th})^2}}\sin(\omega t-\delta)+Ce^{-t/\tau_{\rm th}},
-\delta=\tan^{-1}(\omega\tau_{\rm th}),\quad C=\frac{\chi u_b\omega\tau_{\rm th}}{1+(\omega\tau_{\rm th})^2}\quad[T(0)=T_{\rm room}].
+\boxed{B=\frac{\chi u_b}{\sqrt{1+(\omega\tau_{\rm th})^2}}},\qquad
+\delta=\tan^{-1}(\omega\tau_{\rm th}),\qquad
+D=\frac{\chi u_b\omega\tau_{\rm th}}{1+(\omega\tau_{\rm th})^2}.
 ```
 
-At t = 0, the sine contribution equals −C, satisfying the initial condition. For the sinusoidal terms, the sine coefficient is a − ωτth b = χub and the cosine coefficient is b + ωτth a = 0. For the homogeneous term, τth d(C exp(−t/τth))/dt + C exp(−t/τth) = 0. Thus the complete expression satisfies both the ODE and initial condition.
+At t=0, the sinusoidal term is −D, so the temperature equals room temperature. The homogeneous term satisfies τth d(D exp(−t/τth))/dt+D exp(−t/τth)=0; the matched coefficients verify the forced equation. Startup decays, leaving the settled sinusoid.
 
-| Period (s) | Normalized amplitude B/(χub) | Predicted B (°C) | δ (rad) | δ/ω (s) |
-|---:|---:|---:|---:|---:|
-| 100 | 0.1951 | 2.244 | 1.3744 | 21.87 |
-| 200 | 0.3697 | 4.252 | 1.1921 | 37.95 |
-| 500 | 0.7052 | 8.110 | 0.7880 | 62.71 |
+This is a first-order low-pass response: at low frequency B approaches χub and phase lag approaches zero; at high frequency B falls approximately as 1/ω and phase lag approaches 90°. The parallel-RC analogy uses voltage θ, current Pu u, resistance 1/H and capacitance C, giving RC=C/H=τth.
 
-![Analytical and numerical check](figures/02_analytical_numerical_check.png)
+![300 s equal-branch analytical/numerical check, startup and settled cycle](six_case_simulation/300s_equal_branch_verification.png)
 
-Numerical integration agrees with the analytical result to a maximum absolute error of **4.92e-12 °C**. Direct analytical substitution and the initial-condition check pass. [Numerical predictions](analysis_output/equal_susceptibility_predictions.csv).
+The 300 s equal-branch numerical and analytical traces agree to 2.2×10⁻¹³ °C. [Saved full trace and verification](six_case_simulation/README.md).
 
-## Comparison and interpretation
+## S18.4: Positive-only comparison
 
-![Period comparison](figures/03_period_comparison.png)
+The positive-only trial used ua=30 and ub=10 PWM at 100 s, giving positive, unclipped commands of 20–40 PWM. The earlier ua=100, ub=50 pilot hit the host temperature stop; its raw record remains saved. The amplitude reduction is retained in the comparison.
 
-At fixed PWM amplitude, temperature amplitude increases with period. The equal-susceptibility model predicts B/(χub) = 1/sqrt[1+(ωτth)²], so constant PWM amplitude does **not** produce constant temperature amplitude across frequencies. The measured fitted amplitudes show the same ordering, subject to the limited 500/200 s settling evidence. The phase in radians generally increases at shorter periods in the one-lump prediction, while the time delay δ/ω need not increase.
+Common fit: Tfit=a+b sin(ωt)+c cos(ωt), with no drift subtraction. Residual amplitude is half the residual peak-to-peak range, not RMS.
 
-The equal-χ model oscillates about room temperature after startup. The measured TEC response is biased above the ambient estimate and is not perfectly sinusoidal: unequal heating/cooling gains can create a mean shift, unequal excursions/slopes and harmonic distortion. A fixed sign-switching susceptibility is already nonlinear with respect to a single linear sinusoidal model. The linear-drift sine residual plots show the remaining mismatch; third-harmonic fit metrics are saved as a descriptive distortion check, not proof of a settled waveform.
+| Measured 100 s drive | ua (PWM) | ub (PWM) | Fundamental amplitude (°C) | Residual amplitude (°C) |
+|---|---:|---:|---:|---:|
+| Zero-centered | 0 | 50 | 4.1240 | 0.4679 |
+| Positive-only | 30 | 10 | 1.1972 | 0.0464 |
 
-The dotted refined predictions use historical measured χh = 0.4872434 and χc = 0.1956676 °C/PWM, τth = 97 s, actual applied PWM, and measured initial TEC temperature for each segment. They are numerical one-lump estimates, not fits. Attaching the rod can change dynamics and equilibrium gains; use model discrepancies as evidence, not as a reason to alter raw data.
+![Measured waveform comparison](updated_comparison/experimental_waveforms.png)
 
-## Saved evidence and remaining work
+Both measured-parameter simulations use room=23.52 °C, χh=0.48724343 °C/PWM, χc=0.19566755 °C/PWM and τth=97 s, with the applied commands above.
 
-- [TEC metrics](analysis_output/tec_metrics.csv), [all-six sensor fits](analysis_output/six_sensor_metrics.csv), [residuals](analysis_output/fit_residuals.csv), [segments](analysis_output/segments.csv), and [provenance hashes](analysis_output/provenance.json).
-- Reproduce this exact snapshot with `python3 python/analysis/analyze_stage2.py --snapshot docs/stage_2/analysis_output/input_snapshot_fbdf1eb4a069` from the repository root (NumPy, SciPy and Matplotlib required). The snapshot is a byte-for-byte raw copy; the live logger may append to the original without changing this analysis input.
-- **S18.4:** the user identified the positive-only file. It contains about 51 s of active heating followed by a longer stopped/cooling record; output stopped before one full cycle after reaching the Python 56 °C threshold. See the [positive-only pilot report](positive_only/cutoff_pilot.md). A later reduced-amplitude TEC comparison is saved below.
-- A repeated complete 500 s cycle is needed if settled-repeatability evidence is required for that period. Preserve this pilot even if a further run is acquired.
+| Simulated 100 s drive | ua (PWM) | ub (PWM) | Fundamental amplitude (°C) | Residual amplitude (°C) |
+|---|---:|---:|---:|---:|
+| Zero-centered | 0 | 50 | 2.7643 | 0.2510 |
+| Positive-only | 30 | 10 | 0.7889 | 0.0000 |
 
-## Positive-only pilot
+![Measured-parameter simulated waveforms](updated_comparison/one_lump_simulation.png)
 
-The user identified the file documented in the [S18.4 pilot report](positive_only/cutoff_pilot.md). The long stopped/cooling record is retained separately from the approximately 51 s active-drive interval. The updated S18.4 instructions use the 100 s baseline and matching ub where safe, explicitly allowing a documented amplitude reduction for safety.
+Positive-only PWM reduces measured residual amplitude relative to the fundamental from about 11.3% to 3.9%. The constant heating-branch model predicts a pure settled sinusoid. Remaining measured distortion can reflect drift, noise, imperfect contact, temperature-dependent gains and additional thermal dynamics. Different PWM amplitude and mean temperature prevent attributing the entire improvement to avoiding polarity reversal.
 
-## Reduced-amplitude S18.4 comparison
+For the matched 100 s zero-centered case, the measured-parameter model predicts mean 28.161 °C, amplitude 2.764 °C and phase lag about 80.68°; measured values from the no-drift comparison are mean about 30.09 °C and amplitude 4.124 °C, with historical drift-fit lag 74.69°. The model underpredicts the mean rise and amplitude. [Detailed comparison, raw links and numerical outputs](updated_comparison/README.md); [historical measured/model period overlay](figures/03_period_comparison.png).
 
-The [positive-only comparison](positive_only/README.md) uses ua=30, ub=10 PWM at 100 s, with the final two complete approximately repeatable TEC cycles. The earlier cutoff pilot is preserved separately.
+## Saved evidence
 
-## Updated S18.4 tables
+- [100 s raw record](../../python/run_data/run_20261109_111119_352877_manual_kp1_ki0p08.csv), [200 s results and provenance](200s_repeatability/README.md), [300 s results and provenance](300s_repeatability/README.md).
+- [Positive-only raw links and selected interval](positive_only/README.md); [failed safety-stop pilot](positive_only/cutoff_pilot.md).
+- [Six-case simulation tables, traces and checks](six_case_simulation/README.md); [both S18.4 tables and plots](updated_comparison/README.md).
+- Earlier 500 s and drifting 200 s results remain in the [historical summary](historical_summary.md). They are not substituted for the new selected 200/300 s intervals.
 
-See the [updated comparison](updated_comparison/README.md) for the new table definitions and remaining requirements.
-
-## Revised 100/200/300 s protocol
-
-The [six-case simulation and revised experimental table](six_case_simulation/README.md) use the new supplied parameters and periods. Missing 300 s raw-PWM data and the earlier 200 s settling limitation are explicit; the 500 s run is not substituted.
+All required experimental cases are represented. Ambient estimates and approximate repeatability limits remain explicit. Numerical model outputs are labeled simulations; course-GUI readouts have not been claimed.

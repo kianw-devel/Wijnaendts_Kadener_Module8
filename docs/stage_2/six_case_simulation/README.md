@@ -30,15 +30,15 @@ The analytical transient C exp(−t/τth) cancels the negative sinusoidal contri
 
 ## Experimental table
 
-Ambient reference is the earlier six-sensor estimate, 23.52 °C, not a new independent air reading. Existing values below use the previously documented sine-plus-linear-drift experimental fit; this differs from the no-drift fit used for the simulation readout. Settling limitations remain.
+Ambient reference is the earlier six-sensor estimate, 23.52 °C, not a new independent air reading. The November 18 300 s row instead uses logged room temperature 22 °C and a constant-plus-sinusoid fit. Earlier values below use the previously documented sine-plus-linear-drift experimental fit; this differs from the no-drift fit used for the simulation readout. Settling limitations remain.
 
 | Period (s) | Mean − room (°C) | Amplitude (°C) | Phase lag (°) | Evidence |
 |---|---:|---:|---:|---|
 | 100 | 6.568 | 4.128 | 74.688 | approximately repeatable TEC; not certified for all six sensors |
-| 200 | 6.735 | 7.213 | 55.277 | limited repeatability; period-transition influence |
-| 300 | Not measured | Not measured | Not measured | Missing zero-centered raw-PWM measurement; PI run does not substitute |
+| 200 | 6.661 | 6.753 | 59.364 | November 18 cycles 2–4; approximately repeatable; logged room 22 °C |
+| 300 | 6.271 | 8.638 | 49.827 | November 18 cycles 2–4; small mean drift; logged room reference 22 °C |
 
-The earlier 500 s run remains valid historical evidence but cannot fill the new 300 s row. The previous 200 s raw-PWM record contains only two complete cycles and substantial drift. The 100 s raw-PWM record is approximately repeatable for TEC. A fresh 300 s zero-centered measurement remains necessary; stronger 200 s settling evidence is also needed to fulfill the stated settled-record protocol.
+The earlier 500 s run remains valid historical evidence but cannot fill the new 300 s row. The previous 200 s raw-PWM record contains only two complete cycles and substantial drift. The 100 s raw-PWM record is approximately repeatable for TEC. The [November 18 300 s measurement](../300s_repeatability/README.md) now fills that row. The [November 18 200 s result](../200s_repeatability/README.md) now supplies three approximately repeatable cycles and supersedes the historical drifting 200 s fit.
 
 These are offline numerical solutions of the supplied model, not exported course-GUI readouts. If the instructor requires that interface, verify its displayed values and save its aligned plots too. No physical acquisition or GUI operation is claimed here.
 

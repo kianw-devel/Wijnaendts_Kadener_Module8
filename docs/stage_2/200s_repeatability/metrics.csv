@@ -1,0 +1,2 @@
+period_s,ua_pwm,ub_pwm,start_s,end_s,mean_TEC_C,logged_room_C,mean_minus_logged_room_C,amplitude_C,phase_lag_deg,phase_lag_s,rms_residual_C,residual_amplitude_C
+200.0,0,50,1778.772,2378.772,28.66064947734506,22,6.660649477345061,6.753084695578017,59.36411527139682,32.980064039664896,0.5656813167302316,0.8630342319864575

@@ -1,0 +1,11 @@
+{
+  "source": "python/run_data/run_20261118_193459_711614_pi_kp20_ki0p5.csv",
+  "snapshot": "input_d8d7971a2bc8",
+  "sha256": "d8d7971a2bc8ca66eb900bf126393ac61944b5b84be69665e56ab912fd929e95",
+  "origin_s": 118.035,
+  "fit_start_s": 1918.035,
+  "fit_end_s": 2918.035,
+  "cycles": "10\u201314",
+  "complete_cycles_available": 14,
+  "analysis_sha256": "3e299850e3f1aaceca78926c790716ead6e53e356d868e49491d7a3c174acd24"
+}

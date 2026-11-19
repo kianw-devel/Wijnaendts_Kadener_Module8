@@ -29,3 +29,7 @@ Selected intervals: feedforward cycles 3–5 (small remaining downward mean drif
 All three periods use Kp=20 and Ki=0.5. The 200 s and 300 s results retain the first three complete cycles at the user’s request, including startup and brief saturation in cycle 1. Their combined RMS/residual metrics therefore include startup; do not interpret them as a clean settled-only frequency comparison. No additional gain tuning was needed to obtain the recorded reduced-amplitude responses; repeatability and startup limitations remain explicit.
 
 The physical 100 s common-setting comparison is saved. The focused course-simulator P/PI comparison remains to be completed. Raw snapshots, per-run plots, metrics and earlier failed trials remain linked in the Stage 3 folders.
+
+## Updated evidence
+
+The [main Stage 3 summary](../README.md) now contains post-startup three-cycle 200/300 s PI results and the completed focused simulator comparison. Earlier startup-inclusive frequency rows above are historical and are superseded there.

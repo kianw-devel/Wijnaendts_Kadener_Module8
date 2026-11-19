@@ -1,0 +1,6 @@
+{
+  "source": "python/run_data/run_20261118_095616_582200_manual_kp1_ki0p08.csv",
+  "sha256": "0045c12563fbcb06fcc483f699c8ca87cd2c28780f7a41734944c10d890328b2",
+  "selection": "cycles 2\u20134, approximate repeatability with residual mean drift",
+  "fit": "constant + sine + cosine; lag relative to fitted applied PWM"
+}

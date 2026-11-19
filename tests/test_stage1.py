@@ -82,6 +82,34 @@ class Stage1(unittest.TestCase):
         self.w.stop_output()
         self.assertEqual(self.port.sent[-1].split(',')[1],'STOPPED')
         self.assertEqual(self.port.sent[-1].split(',')[11],'0')
+    def test_period_change_preserves_phase_and_integral(self):
+        self.receive()
+        self.w.control_mode.setCurrentText('PI')
+        self.w.mean_input.setText('40')
+        self.w.amplitude_input.setText('14')
+        self.w.period_input.setText('100')
+        self.w.start_waveform()
+        self.receive(time_ms='2000')
+        self.receive(time_ms='39000')
+        before = gui.sine_setpoint(self.w.last_measurement_time,
+                                   self.w.wave_origin_s, 40, 14, 100)
+        integral = self.w.integral_error
+        sent = len(self.port.sent)
+        segment = self.w.segment_id
+        self.w.period_input.setText('200')
+        self.w.start_waveform()
+        after = gui.sine_setpoint(self.w.last_measurement_time,
+                                  self.w.wave_origin_s, 40, 14, 200)
+        self.assertAlmostEqual(before, after, places=10)
+        self.assertAlmostEqual(self.w.setpoint, before, places=10)
+        self.assertEqual(self.w.integral_error, integral)
+        self.assertEqual(len(self.port.sent), sent)  # No intermediate STOP frame.
+        self.assertEqual(self.w.segment_id, segment + 1)
+        self.assertTrue(self.w.wave_running)
+        self.assertFalse(self.w.output_stopped)
+        self.w.stop_output()
+        self.assertTrue(self.w.output_stopped)
+
     def test_feedback_compensation_and_antiwindup(self):
         self.receive();self.w.control_mode.setCurrentText('PI');self.w.output_stopped=False
         self.w.latest_temperature=30;self.w.setpoint=20;self.w.proportional_gain=10

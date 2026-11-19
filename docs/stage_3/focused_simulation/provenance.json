@@ -1,0 +1,96 @@
+[
+  {
+    "file": "raw/p_only_100s_kp8.csv",
+    "sha256": "1fc069bfb4d2ecb0a8026ccb1bc46798f57a4bba3895961db8bcd79b1528f23e",
+    "metadata": {
+      "note": "Settings at export; coupled geometry and PID controls may have changed during the record.",
+      "model": "coupled",
+      "drive": {
+        "mode": "sine",
+        "constant": 10,
+        "Ta": 40,
+        "Tb": 14,
+        "period": 100,
+        "sp": 53.424807976881624,
+        "kp": 8,
+        "ki": 0.15,
+        "kd": 15,
+        "pOn": true,
+        "iOn": false,
+        "dOn": false,
+        "integ": 0,
+        "dFilt": -0.052331986510986646,
+        "prevPV": 49.35890648882813,
+        "u": 32.52721190442793,
+        "terms": {
+          "p": 32.52721190442793,
+          "i": 0,
+          "d": 0,
+          "e": 4.065901488053491,
+          "dpv": -0.052331986510986646
+        }
+      },
+      "rod": {
+        "material": "aluminum",
+        "length_m": 0.205,
+        "diameter_m": 0.0127,
+        "sensor_fractions": [
+          0,
+          0.12,
+          0.28,
+          0.48,
+          0.72,
+          0.95
+        ]
+      },
+      "ambient_C": 22
+    }
+  },
+  {
+    "file": "raw/pi_100s_kp8_ki0p196.csv",
+    "sha256": "3cacebf28f9dba32d11d88259e34586e6798938193027a0f18b7ad6830e78a55",
+    "metadata": {
+      "note": "Settings at export; coupled geometry and PID controls may have changed during the record.",
+      "model": "coupled",
+      "drive": {
+        "mode": "sine",
+        "constant": 10,
+        "Ta": 40,
+        "Tb": 14,
+        "period": 100,
+        "sp": 50.7983910274629,
+        "kp": 8,
+        "ki": 0.196,
+        "kd": 15,
+        "pOn": true,
+        "iOn": true,
+        "dOn": false,
+        "integ": 29.983099183369934,
+        "dFilt": -0.3313760333955314,
+        "prevPV": 51.17909496045108,
+        "u": 26.93746771946447,
+        "terms": {
+          "p": -3.0456314639054654,
+          "i": 29.983099183369934,
+          "d": 0,
+          "e": -0.38070393298818317,
+          "dpv": -0.3313760333955314
+        }
+      },
+      "rod": {
+        "material": "aluminum",
+        "length_m": 0.205,
+        "diameter_m": 0.0127,
+        "sensor_fractions": [
+          0,
+          0.12,
+          0.28,
+          0.48,
+          0.72,
+          0.95
+        ]
+      },
+      "ambient_C": 22
+    }
+  }
+]

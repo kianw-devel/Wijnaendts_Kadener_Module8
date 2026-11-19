@@ -31,11 +31,8 @@ For explicit retrospective comparison, use |mean error| ≤1 °C, amplitude-rati
 
 Feedforward achieves a mean near the target but misses amplitude/phase tolerances. P-only retains mean droop and attenuates the waveform. Initial PI fixes the mean but not amplitude/phase; tuned PI improves all three. The historical static susceptibility does not compensate dynamic lag. Differences between fitted sine and measured traces, and residual mean drift, remain documented in the original reports.
 
-## Remaining work requiring acquisition or the course simulator
+## Subsequent completion
 
-- Run the 200 s and 300 s PI tests, beginning with the previous selected gains and recording any retuning or safety stops. No such records were found in the saved data.
-- If the proposed amplitude reduction to 15 °C is adopted, obtain feedforward/P/PI comparison runs at that same revised amplitude. Keep the existing 16 °C results as tuning evidence.
-- Perform the focused coupled TEC–rod simulator P-only/PI comparison at the same Kp. Save at least three settled cycles, gains, metrics, feedback-sensor identity and output units. Existing preview screenshots are not this controlled comparison.
-- The selected experimental intervals show approximate periodic TEC behavior with residual drift, not a previously declared numerical settling pass. Stronger settling evidence may require further recording.
+The [main Stage 3 report](../README.md) now links the completed 14 °C common-setting comparison, post-startup 200/300 s PI intervals and focused simulator P/PI comparison. The 16 °C results above remain tuning evidence.
 
 Reproduce the updated tables and one-lump numerical runs with `python3 python/analysis/update_stage23_tables.py`. Exact snapshots and SHA-256 hashes are listed in provenance.json. Raw acquisition files and old metric sign conventions remain unchanged.

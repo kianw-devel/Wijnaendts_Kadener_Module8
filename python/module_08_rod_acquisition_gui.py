@@ -1034,19 +1034,35 @@ class TemperatureWindow(QtWidgets.QMainWindow):
         except ValueError as error:
             QtWidgets.QMessageBox.warning(self,"Cannot start sine",str(error))
             return
-        self.stop_output()
+        # When applying settings to an active sine, keep its current phase.
+        # Moving the mathematical origin changes frequency without jumping back
+        # to phase zero, stopping output, or clearing the PI integral state.
+        continuing = (self.wave_running and not self.output_stopped
+                      and self.wave_origin_s is not None
+                      and self.last_measurement_time is not None)
+        new_origin = None
+        if continuing:
+            now_s = self.last_measurement_time
+            elapsed_cycles = (now_s - self.wave_origin_s) / self.wave_period_s
+            new_origin = now_s - elapsed_cycles * period
+        else:
+            self.stop_output()
         self.ratio_value.setText(f"{heat/cool:.4f}")
         self.wave_mean_c, self.wave_amplitude_c, self.wave_period_s = mean, amplitude, period
         self.diagnostic_ua, self.diagnostic_ub = ua, ub
         self.wave_running = True
-        self.wave_origin_s = None  # Next complete sample defines phase zero.
+        self.wave_origin_s = new_origin  # A fresh start uses the next sample as phase zero.
         self.output_stopped = False
         self.segment_id += 1
-        self.setpoint = mean
+        self.setpoint = (sine_setpoint(self.last_measurement_time, new_origin,
+                                      mean, amplitude, period)
+                         if continuing else mean)
         self.wave_status.setText(f"Sine active: {mean-amplitude:g}–{mean+amplitude:g} °C, period {period:g} s. T1 is the analysis boundary.")
         if diagnostic:
             self.wave_status.setText(f"Raw PWM diagnostic: ua={ua:g}, ub={ub:g}, period {period:g} s; no compensation. Mean temperature is not controlled.")
         self.log_event("sine_start_or_settings_change")
+        if continuing:
+            self.log_event("sine_phase_continuous_settings_change")
 
     def update_diagnostic_control(self, time_seconds):
         """Apply raw PWM sine; neither diagnostic uses P/I or cooling scaling."""

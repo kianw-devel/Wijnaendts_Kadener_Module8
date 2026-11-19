@@ -1,0 +1,14 @@
+[
+  {
+    "file": "python/run_data/run_20261116_113942_842617_pi_kp20_ki0p5.csv",
+    "sha256": "016af86a616ac61da88a431c3789f2edc0b6ea0d9be2896bbb82e9a2f4e2c69b",
+    "complete_cycles": 5,
+    "origin_s": 2680.816
+  },
+  {
+    "file": "python/run_data/run_20261116_102445_811772_pi_kp20_ki0p5.csv",
+    "sha256": "35cd24390df524e6d3bec18416635e21ef014cbfc56587a21c86848675e6c750",
+    "complete_cycles": 4,
+    "origin_s": 1869.363
+  }
+]
