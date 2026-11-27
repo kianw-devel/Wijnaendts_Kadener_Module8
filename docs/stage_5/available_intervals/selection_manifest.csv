@@ -1,0 +1,4 @@
+period_s,raw_file,sha256,phase_origin_s,start_cycle,end_cycle,start_s,end_s,status
+300,python/run_data/run_20261123_101037_601922_pi_kp20_ki0p5.csv,4188d7650b49218edec1e1e2f27e870d6d37c153bac1f9b30c8a655f6020ebab,158.638,2,6,458.63800000000003,1958.638,Provisional; settling/retained-cycle protocol shortfall
+400,python/run_data/run_20261123_104402_548497_pi_kp20_ki0p5.csv,9496966346f1946945868c85f20f2704f3678c8150f14898eabce0895eb209fb,121.307,1,5,121.307,2121.307,Provisional; settling/retained-cycle protocol shortfall
+500,python/run_data/run_20261123_121220_359902_pi_kp20_ki0p5.csv,4d943fdffb570dfd27f6b50b8adfb82c140a95782c8276275bc368b2c0405aa0,26.416,1,5,26.416,2526.416,Provisional; settling/retained-cycle protocol shortfall

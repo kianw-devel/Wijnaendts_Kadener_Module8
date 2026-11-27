@@ -1,0 +1,70 @@
+[
+  {
+    "path": "docs/stage_3/comparison_tb14/comparison.png",
+    "sha256": "374a0740db66030e054b9d5ebef86c3ae2634f2d3f3aeb424942bde97b99e1ee"
+  },
+  {
+    "path": "docs/stage_3/comparison_tb14/tracking_comparison.csv",
+    "sha256": "1b8c02f5471575235740f12b17e548babba0b7f8e34fe96ff91b4930fdd899b6"
+  },
+  {
+    "path": "docs/stage_3/focused_simulation/comparison.png",
+    "sha256": "48f7878a1ac6014cebfdb92a1cc709fde31c569eeecc000ef7d800f665f40b48"
+  },
+  {
+    "path": "docs/stage_6/integrated_comparison/integrated_comparison.png",
+    "sha256": "2ebe521693646bff82d70ca256dbfb2aca0eb3cc449ed965b9937c7f950c4e41"
+  },
+  {
+    "path": "docs/stage_6/integrated_comparison/integrated_provenance.json",
+    "sha256": "1bf1afb9a0e79dbe71c77b7f3672d23ff80a8119e64e152f5fc8a1caa7090197"
+  },
+  {
+    "path": "docs/stage_6/integrated_comparison/raw/pi_200s_kp7p843_ki0p19608.csv",
+    "sha256": "85141abc0324b8d33562a36fe928aceda3ab8cd6d23964e357713a020a838255"
+  },
+  {
+    "path": "docs/stage_6/spatial_fits/spatial_fits.png",
+    "sha256": "5cc30305305c1d021446c06db1789eaba372d131f390b6f5839e5e172974332c"
+  },
+  {
+    "path": "docs/stage_6/spatial_fits/transport_results.csv",
+    "sha256": "5e24748895afc9b0a304b7b0ee10c2fc06ae5de1b47f7a1854be22fcbea388ec"
+  },
+  {
+    "path": "docs/stage_6/validity_checks/characteristic_lengths.png",
+    "sha256": "ded034db2119d1771e7c1007eb2ca30d43d6dd9cc56a4ffa211f9fe2686c1865"
+  },
+  {
+    "path": "docs/stage_6/validity_checks/mean_profile_comparison.png",
+    "sha256": "cb629a108f90b7d2d4cf1f8e4136b2e4d80d748a8b9fea63cb96562758b88fad"
+  },
+  {
+    "path": "python/run_data/run_20261116_111606_312993_open_loop feedforward_kp20_ki0p5.csv",
+    "sha256": "1d81aea19e40c5398a27de07873e2ad6feb7dc31331209a0343fd14385a8ed5d"
+  },
+  {
+    "path": "python/run_data/run_20261116_113222_143004_p_only_kp20_ki0p5.csv",
+    "sha256": "180eb3af49fd1bfce7e9c83c4ccf84a1be611174759e89c4a25fada7e55856f3"
+  },
+  {
+    "path": "python/run_data/run_20261116_113942_842617_pi_kp20_ki0p5.csv",
+    "sha256": "016af86a616ac61da88a431c3789f2edc0b6ea0d9be2896bbb82e9a2f4e2c69b"
+  },
+  {
+    "path": "python/run_data/run_20261118_193459_711614_pi_kp20_ki0p5.csv",
+    "sha256": "f8606b596c54a6cde5c81998a576aef16700ffd3a2de903ef17f2121c87e485c"
+  },
+  {
+    "path": "python/run_data/run_20261123_101037_601922_pi_kp20_ki0p5.csv",
+    "sha256": "4188d7650b49218edec1e1e2f27e870d6d37c153bac1f9b30c8a655f6020ebab"
+  },
+  {
+    "path": "python/run_data/run_20261123_104402_548497_pi_kp20_ki0p5.csv",
+    "sha256": "9496966346f1946945868c85f20f2704f3678c8150f14898eabce0895eb209fb"
+  },
+  {
+    "path": "python/run_data/run_20261123_121220_359902_pi_kp20_ki0p5.csv",
+    "sha256": "4d943fdffb570dfd27f6b50b8adfb82c140a95782c8276275bc368b2c0405aa0"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "original_filename": "angstrom-coupled.csv",
+  "saved_file": "docs/stage_6/integrated_comparison/raw/pi_200s_kp7p843_ki0p19608.csv",
+  "sha256": "85141abc0324b8d33562a36fe928aceda3ab8cd6d23964e357713a020a838255",
+  "metadata": {
+    "note": "Settings at export; coupled geometry and PID controls may have changed during the record.",
+    "model": "coupled",
+    "drive": {
+      "mode": "sine",
+      "constant": 10,
+      "Ta": 40,
+      "Tb": 14,
+      "period": 200,
+      "sp": 27.649579433208515,
+      "kp": 7.843,
+      "ki": 0.19608,
+      "kd": 15,
+      "pOn": true,
+      "iOn": true,
+      "dOn": false,
+      "integ": 6.137395044206962,
+      "dFilt": 0.11947230557819784,
+      "prevPV": 27.574783190167107,
+      "u": 6.724021978380728,
+      "terms": {
+        "p": 0.5866269341737662,
+        "i": 6.137395044206962,
+        "d": 0,
+        "e": 0.07479624304140842,
+        "dpv": 0.11947230557819784
+      }
+    },
+    "rod": {
+      "material": "aluminum",
+      "length_m": 0.205,
+      "diameter_m": 0.0127,
+      "sensor_fractions": [
+        0,
+        0.12,
+        0.28,
+        0.48,
+        0.72,
+        0.95
+      ]
+    },
+    "ambient_C": 22
+  },
+  "first_s": 562.1579999996387,
+  "last_s": 2565.5880000095867,
+  "selected_start_s": 1400.0,
+  "selected_end_s": 2400.0,
+  "saturation_fraction": 0.0,
+  "max_gap_s": 0.26000000000567525
+}

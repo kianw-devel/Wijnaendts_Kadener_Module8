@@ -1,0 +1,6 @@
+experimental_sensor,x_m,left_simulator_sensor,left_x_m,right_simulator_sensor,right_x_m,right_weight,method
+T1,0.0,T0,0.0,T1,0.0246,0.0,linear temperature interpolation; no extrapolation
+T2,0.0275,T1,0.0246,T2,0.0574,0.08841463414634147,linear temperature interpolation; no extrapolation
+T3,0.05,T1,0.0246,T2,0.0574,0.7743902439024392,linear temperature interpolation; no extrapolation
+T4,0.08,T2,0.0574,T3,0.0984,0.551219512195122,linear temperature interpolation; no extrapolation
+T5,0.1075,T3,0.0984,T4,0.1476,0.18495934959349586,linear temperature interpolation; no extrapolation

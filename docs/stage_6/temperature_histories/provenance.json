@@ -1,0 +1,16 @@
+{
+  "source": "python/run_data/run_20261118_193459_711614_pi_kp20_ki0p5.csv",
+  "sha256": "f8606b596c54a6cde5c81998a576aef16700ffd3a2de903ef17f2121c87e485c",
+  "fit_start_s": 1918.035,
+  "fit_end_s": 2918.035,
+  "phase_origin_s": 118.035,
+  "period_s": 200.0,
+  "cycles": "10\u201314",
+  "ambient_assumption_C": 23.5,
+  "m_per_m": 5.178235292294163,
+  "q_per_m": 13.65103707033902,
+  "qprime_per_m": 13.27078882714479,
+  "analysis_sha256": "586bb93ced3be028c6ae67edfeea6a4988980d6b67283400bd89118b823d78b8",
+  "alignment": "Original Arduino time and fitted T1 phase; no downstream realignment",
+  "comparison_type": "Same-data consistency check"
+}

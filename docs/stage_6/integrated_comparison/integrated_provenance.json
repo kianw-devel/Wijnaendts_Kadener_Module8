@@ -1,0 +1,19 @@
+{
+  "measurement_source": "python/run_data/run_20261118_193459_711614_pi_kp20_ki0p5.csv",
+  "measurement_sha256": "f8606b596c54a6cde5c81998a576aef16700ffd3a2de903ef17f2121c87e485c",
+  "measurement_interval_s": [
+    1918.035,
+    2918.035
+  ],
+  "simulation_source": "docs/stage_6/integrated_comparison/raw/pi_200s_kp7p843_ki0p19608.csv",
+  "simulation_sha256": "85141abc0324b8d33562a36fe928aceda3ab8cd6d23964e357713a020a838255",
+  "simulation_interval_s": [
+    1400.0,
+    2400.0
+  ],
+  "analysis_sha256": "c11cb016022e626e0323cbbffb12062bfb38d2e06e72a22bf21104085e27a7e4",
+  "alignment": "cosine maximum of fitted requested setpoint; same offset for all channels within each source",
+  "measurement_setpoint_phase_rad": 0.9771311193392064,
+  "simulation_setpoint_phase_rad": -1.5726786861831783,
+  "interpolation": "linear temperature between bracketing nodes; log-amplitude/unwrapped-phase alternative sensitivity"
+}
