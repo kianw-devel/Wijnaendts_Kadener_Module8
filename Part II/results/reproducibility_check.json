@@ -1,0 +1,8 @@
+{
+  "identical_csv_outputs_on_second_run": {
+    "physical_properties.csv": true,
+    "final_validity_checks.csv": true,
+    "finite_tip_checks.csv": true,
+    "window_sensitivity.csv": true
+  }
+}

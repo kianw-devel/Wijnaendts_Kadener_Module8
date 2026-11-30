@@ -1,0 +1,52 @@
+period_s,quantity,value,uncertainty,uncertainty_kind,unit,source
+all,rho,2700.0,27.0,uniform half-width or first-order bound,kg/m3,6061-T6 nominal; analyst ±1% uniform bound
+all,c,896.0,44.800000000000004,uniform half-width or first-order bound,J/(kg K),6061-T6 nominal; analyst ±5% uniform bound
+all,d,0.0127,2.5e-05,uniform half-width or first-order bound,m,sensor map provisional caliper bound
+all,L,0.205,0.001,uniform half-width or first-order bound,m,sensor map provisional ruler bound
+all,A,0.00012667686977437442,4.987278337573796e-07,uniform half-width or first-order bound,m2,pi*d^2/4; first-order diameter bound
+all,P,0.03989822670059037,7.853981633974483e-05,uniform half-width or first-order bound,m,"pi*d; same diameter, correlated with A"
+all,x_T1,0,0,uniform half-width or first-order bound,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+all,x_T2,0.0275,0.001,uniform half-width or first-order bound,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+all,x_T3,0.05,0.001,uniform half-width or first-order bound,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+all,x_T4,0.08,0.002,uniform half-width or first-order bound,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+all,x_T5,0.1075,0.003,uniform half-width or first-order bound,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+100,period_s,100,not independently calibrated,timing treated exact,s,selected measured interval; provenance.json; pilot-qualified with documented limits
+100,omega_rad_s,0.06283185307179587,not independently calibrated,timing treated exact,rad/s,selected measured interval; provenance.json; pilot-qualified with documented limits
+100,q_per_m,19.073291932972108,0.2771462899234491,conditional MC SD,1/m,selected measured interval; provenance.json; pilot-qualified with documented limits
+100,qprime_per_m,19.551899910902588,0.2931852626026851,conditional MC SD,1/m,selected measured interval; provenance.json; pilot-qualified with documented limits
+100,kappa_m2_s,8.424327681306952e-05,2.4329601582475567e-06,conditional MC SD,m2/s,selected measured interval; provenance.json; pilot-qualified with documented limits
+100,nu_per_s,-0.0015573485913311892,0.0003941646879424283,conditional MC SD,1/s,selected measured interval; provenance.json; pilot-qualified with documented limits
+100,k_W_mK,203.8013352661778,8.37530876799146,conditional MC SD,W/(m K),selected measured interval; provenance.json; pilot-qualified with documented limits
+100,h_W_m2K,-11.961932236071211,3.0667853689939553,conditional MC SD,W/(m2 K),selected measured interval; provenance.json; pilot-qualified with documented limits
+200,period_s,200,not independently calibrated,timing treated exact,s,selected measured interval; provenance.json; pilot-qualified with documented limits
+200,omega_rad_s,0.031415926535897934,not independently calibrated,timing treated exact,rad/s,selected measured interval; provenance.json; pilot-qualified with documented limits
+200,q_per_m,13.65103707033902,0.1935704290783701,conditional MC SD,1/m,selected measured interval; provenance.json; pilot-qualified with documented limits
+200,qprime_per_m,13.27078882714479,0.18294501797608315,conditional MC SD,1/m,selected measured interval; provenance.json; pilot-qualified with documented limits
+200,kappa_m2_s,8.670766530472132e-05,2.4223588162988684e-06,conditional MC SD,m2/s,selected measured interval; provenance.json; pilot-qualified with documented limits
+200,nu_per_s,0.0008876243755434372,5.8881472019827156e-05,conditional MC SD,1/s,selected measured interval; provenance.json; pilot-qualified with documented limits
+200,k_W_mK,209.76318390518182,8.594949012933446,conditional MC SD,W/(m K),selected measured interval; provenance.json; pilot-qualified with documented limits
+200,h_W_m2K,6.81780732357412,0.49335706109688826,conditional MC SD,W/(m2 K),selected measured interval; provenance.json; pilot-qualified with documented limits
+300,period_s,300,not independently calibrated,timing treated exact,s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+300,omega_rad_s,0.020943951023931952,not independently calibrated,timing treated exact,rad/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+300,q_per_m,11.383664411832571,0.1728215128524139,conditional MC SD,1/m,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+300,qprime_per_m,10.816967459734661,0.2564464219591425,conditional MC SD,1/m,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+300,kappa_m2_s,8.504347746826433e-05,2.7024856685497105e-06,conditional MC SD,m2/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+300,nu_per_s,0.0010699345767331693,0.0005026172614771779,conditional MC SD,1/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+300,k_W_mK,205.73718069122506,8.978314467317468,conditional MC SD,W/(m K),selected measured interval; provenance.json; provisional: five postsettling cycles not established
+300,h_W_m2K,8.218124686504403,3.868902120317132,conditional MC SD,W/(m2 K),selected measured interval; provenance.json; provisional: five postsettling cycles not established
+400,period_s,400,not independently calibrated,timing treated exact,s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+400,omega_rad_s,0.015707963267948967,not independently calibrated,timing treated exact,rad/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+400,q_per_m,10.227692221909825,0.14748703190409576,conditional MC SD,1/m,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+400,qprime_per_m,8.75059622850067,0.14428474784820394,conditional MC SD,1/m,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+400,kappa_m2_s,8.775554866524319e-05,2.541815050683162e-06,conditional MC SD,m2/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+400,nu_per_s,0.0024600296931129736,0.00017467434573962106,conditional MC SD,1/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+400,k_W_mK,212.29822333095632,8.811335302292298,conditional MC SD,W/(m K),selected measured interval; provenance.json; provisional: five postsettling cycles not established
+400,h_W_m2K,18.895389671613025,1.4558800406201426,conditional MC SD,W/(m2 K),selected measured interval; provenance.json; provisional: five postsettling cycles not established
+500,period_s,500,not independently calibrated,timing treated exact,s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+500,omega_rad_s,0.012566370614359173,not independently calibrated,timing treated exact,rad/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+500,q_per_m,9.336205659318576,0.17124309703361956,conditional MC SD,1/m,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+500,qprime_per_m,8.439321061021747,0.3562384102078362,conditional MC SD,1/m,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+500,kappa_m2_s,7.974472215907867e-05,3.199191887363996e-06,conditional MC SD,m2/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+500,nu_per_s,0.0012713378998451261,0.0006444991263301552,conditional MC SD,1/s,selected measured interval; provenance.json; provisional: five postsettling cycles not established
+500,k_W_mK,192.9184318472431,9.583273301937734,conditional MC SD,W/(m K),selected measured interval; provenance.json; provisional: five postsettling cycles not established
+500,h_W_m2K,9.765095555194419,4.959605081988464,conditional MC SD,W/(m2 K),selected measured interval; provenance.json; provisional: five postsettling cycles not established

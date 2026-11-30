@@ -1,0 +1,14 @@
+PASS: raw hash Part I/python/run_data/run_20261118_111709_981919_pi_kp20_ki0p5.csv
+PASS: raw hash Part I/python/run_data/run_20261118_193459_711614_pi_kp20_ki0p5.csv
+PASS: raw hash Part I/python/run_data/run_20261123_101037_601922_pi_kp20_ki0p5.csv
+PASS: raw hash Part I/python/run_data/run_20261123_104402_548497_pi_kp20_ki0p5.csv
+PASS: raw hash Part I/python/run_data/run_20261123_121220_359902_pi_kp20_ki0p5.csv
+PASS: dimensional conversion 100
+PASS: dimensional conversion 200
+PASS: dimensional conversion 300
+PASS: dimensional conversion 400
+PASS: dimensional conversion 500
+PASS: local links Part II/README.md
+PASS: local links Part II/final_thermal_transport_analysis.md
+PASS: local links Part I/docs/assessments/final_thermal_transport_analysis.md
+PASS: negative loss retained; script hash matched

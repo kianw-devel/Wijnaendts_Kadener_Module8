@@ -1,0 +1,12 @@
+quantity,value,bound,unit,source
+rho,2700.0,27.0,kg/m3,6061-T6 nominal; analyst ±1% uniform bound
+c,896.0,44.800000000000004,J/(kg K),6061-T6 nominal; analyst ±5% uniform bound
+d,0.0127,2.5e-05,m,sensor map provisional caliper bound
+L,0.205,0.001,m,sensor map provisional ruler bound
+A,0.00012667686977437442,4.987278337573796e-07,m2,pi*d^2/4; first-order diameter bound
+P,0.03989822670059037,7.853981633974483e-05,m,"pi*d; same diameter, correlated with A"
+x_T1,0,0,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+x_T2,0.0275,0.001,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+x_T3,0.05,0.001,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+x_T4,0.08,0.002,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"
+x_T5,0.1075,0.003,m,"Part I sensor map; simplified bounds, correlated endpoints unresolved"

@@ -1,0 +1,59 @@
+{
+  "raw_sources": [
+    {
+      "path": "Part I/python/run_data/run_20261118_111709_981919_pi_kp20_ki0p5.csv",
+      "sha256": "b7c3f92d25e719f64c682f87e537c92172ebdc4a0da0dc62a98a5e42654113f8",
+      "start_s": 1047.06,
+      "end_s": 1547.06,
+      "period_s": 100
+    },
+    {
+      "path": "Part I/python/run_data/run_20261118_193459_711614_pi_kp20_ki0p5.csv",
+      "sha256": "f8606b596c54a6cde5c81998a576aef16700ffd3a2de903ef17f2121c87e485c",
+      "start_s": 1918.035,
+      "end_s": 2918.035,
+      "period_s": 200
+    },
+    {
+      "path": "Part I/python/run_data/run_20261123_101037_601922_pi_kp20_ki0p5.csv",
+      "sha256": "4188d7650b49218edec1e1e2f27e870d6d37c153bac1f9b30c8a655f6020ebab",
+      "start_s": 458.63800000000003,
+      "end_s": 1958.638,
+      "period_s": 300
+    },
+    {
+      "path": "Part I/python/run_data/run_20261123_104402_548497_pi_kp20_ki0p5.csv",
+      "sha256": "9496966346f1946945868c85f20f2704f3678c8150f14898eabce0895eb209fb",
+      "start_s": 121.307,
+      "end_s": 2121.307,
+      "period_s": 400
+    },
+    {
+      "path": "Part I/python/run_data/run_20261123_121220_359902_pi_kp20_ki0p5.csv",
+      "sha256": "4d943fdffb570dfd27f6b50b8adfb82c140a95782c8276275bc368b2c0405aa0",
+      "start_s": 26.416,
+      "end_s": 2526.416,
+      "period_s": 500
+    }
+  ],
+  "analysis_sha256": "f1ac738bc6f8b3d668863c628d19cf9f3c92a44e434e3d67bc525a28f8ddeeef",
+  "seed": 20261130,
+  "draws": 4000,
+  "rho_kg_m3": 2700.0,
+  "c_J_kgK": 896.0,
+  "assumed_uniform_bounds": {
+    "rho": 27.0,
+    "c": 44.800000000000004,
+    "d_m": 2.5e-05,
+    "L_m": 0.001
+  },
+  "nist_300K": {
+    "k": 155.31878979363233,
+    "c": 953.8643601003938
+  },
+  "sources": [
+    "https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1011/Kaiser_Aluminum_Soft_Alloy_Tube.pdf",
+    "https://www.nist.gov/mml/acmd/aluminum-6061-t6-uns-aa96061"
+  ],
+  "limitations": "Conditional cycle/position/material assumptions; not total confidence or instrument calibration. Period timing treated exact. No clipping of negative nu or h."
+}
