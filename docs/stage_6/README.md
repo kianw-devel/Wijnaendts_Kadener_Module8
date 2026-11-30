@@ -35,7 +35,7 @@ Temporal scripts use a*sin(ωt)+b*cos(ωt). For the required cosine convention, 
 
 1. **Data limitations, to disclose rather than erase:** insufficient five-post-settling-cycle evidence at 300–500 s; historical/assumed ambient; provisional geometry bounds; incomplete systematic uncertainty; Module 7 stationarity shortcoming.
 2. **Simulation approximation:** fixed exported coordinates require interpolation. Exact matched-node output would remove this ambiguity, but the present approximation is explicitly documented. Acceptance by the instructor is not assumed.
-3. **Submission review:** the [S18 evidence table](../s18_evidence/README.md), [four figure groups](../figures/module_08/README.md), [modeling note](../module_notes/module_08_modeling_app.md), and [A5 review draft](../assessments/a5_angstrom_derivation_plan.md) are assembled. Review the individual interpretation and captions, then commit/push and cite that exact checkpoint. The current uncommitted analysis must not be described as already present in the repository HEAD.
+3. **Submission review:** the [S18 evidence table](../s18_evidence/README.md), [four figure groups](../figures/module_08/README.md), [modeling note](../module_notes/module_08_modeling_app.md), and [A5 review draft](../assessments/A5_Kadener.md) are assembled. Review the individual interpretation and captions, then commit/push and cite that exact checkpoint. The current uncommitted analysis must not be described as already present in the repository HEAD.
 
 No additional physical experiment is required to finish documenting the available results. A5 should report these limitations and the best next measurement/model change, rather than claim the original production criteria were all met.
 

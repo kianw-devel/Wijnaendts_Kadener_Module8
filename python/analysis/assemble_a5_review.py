@@ -10,7 +10,7 @@ def write(p,s):
 def rows(p):return list(csv.DictReader((R/p).open()))
 fig=R/'docs/figures/module_08';fig.mkdir(parents=True,exist_ok=True)
 sources={
-'01_boundary_control.png':['docs/stage_3/comparison_tb14/comparison.png','docs/stage_3/focused_simulation/comparison.png'],
+'01_boundary_control.png':['docs/stage_3/comparison_tb14/comparison.png'],
 '02_characteristic_lengths.png':['docs/stage_6/validity_checks/characteristic_lengths.png'],
 '03_spatial_fits.png':['docs/stage_6/spatial_fits/spatial_fits.png','docs/stage_6/validity_checks/mean_profile_comparison.png'],
 '04_integrated_comparison.png':['docs/stage_6/integrated_comparison/integrated_comparison.png']}
@@ -45,7 +45,7 @@ This table records the available evidence and departures, including checks repor
 ''')
 write('docs/module_notes/module_08_angstrom.md',r'''# Module 8: Angstrom analysis notes
 
-[Evidence table](../s18_evidence/README.md) · [A5 review draft](../assessments/a5_angstrom_derivation_plan.md) · [Runnable analysis and limitations](module_08_modeling_app.md)
+[Evidence table](../s18_evidence/README.md) · [A5 review draft](../assessments/A5_Kadener.md) · [Runnable analysis and limitations](module_08_modeling_app.md)
 
 ## Governing equations and derivation
 
@@ -126,5 +126,5 @@ for row in rows('docs/stage_5/available_intervals/selection_manifest.csv'):paths
 p=json.loads((R/'docs/stage_6/integrated_comparison/integrated_provenance.json').read_text());paths.update([p['measurement_source'],p['simulation_source']])
 records=[{'path':p,'sha256':hashlib.sha256((R/p).read_bytes()).hexdigest()} for p in sorted(paths)]
 write('data/module_08/a5_source_manifest.json',json.dumps(records,indent=2)+'\n')
-write('data/module_08/README.md','# Module 8 source-data index\n\n[Manifest](a5_source_manifest.json) identifies original sources by repository-relative path and SHA-256. Raw acquisition files remain under `python/run_data/`; simulator exports remain in their stage raw folders. This index does not replace or clean them. Selected windows and source roles are documented in the [A5 draft](../../docs/assessments/a5_angstrom_derivation_plan.md) and [S18 evidence table](../../docs/s18_evidence/README.md).\n')
+write('data/module_08/README.md','# Module 8 source-data index\n\n[Manifest](a5_source_manifest.json) identifies original sources by repository-relative path and SHA-256. Raw acquisition files remain under `python/run_data/`; simulator exports remain in their stage raw folders. This index does not replace or clean them. Selected windows and source roles are documented in the [A5 draft](../../docs/assessments/A5_Kadener.md) and [S18 evidence table](../../docs/s18_evidence/README.md).\n')
 print('Assembled figures, evidence, notes and source manifest.')

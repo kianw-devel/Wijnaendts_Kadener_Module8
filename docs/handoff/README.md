@@ -163,7 +163,7 @@ Older Stage 2/3 historical reports and scripts may retain outdated interval desc
 
 Individual PDF; planned deadline November 23 at 9:05 AM, subject to Moodle confirmation. Approximately 4–6 main pages using existing lab evidence. No new measurements are introduced solely for A5.
 
-Source: `docs/assessments/a5_angstrom_derivation_plan.md`.
+Source: `docs/assessments/A5_Kadener.md`.
 
 Required supporting locations:
 
