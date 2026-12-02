@@ -38,7 +38,7 @@ while the cooling susceptibility was
 
 $$\chi_c=0.19566755\ {^\circ\mathrm C/PWM},\qquad r=\chi_h/\chi_c=2.49016.$$
 
-Because heating and cooling have different gains, a zero-centered PWM command has a positive mean component in addition to its fundamental. The thermal system also attenuates higher harmonics. In the 100 s raw comparison, zero-centered PWM (ua=0, ub=50) produced a 4.124 °C fundamental and 0.468 °C residual amplitude. Positive-only PWM (ua=30, ub=10) produced a 1.197 °C fundamental and 0.046 °C residual amplitude. The residual fraction fell from about 11.3% to 3.9%. This supports reduced polarity-switching distortion, but the two trials also differ in amplitude and mean temperature, so polarity alone is not isolated.
+Heating and cooling have different gains, so a zero-centered PWM signal can create a positive average temperature and extra harmonics. The thermal system also weakens the higher harmonics. In the 100 s raw comparison, zero-centered PWM (ua=0, ub=50) produced a 4.124 °C fundamental and 0.468 °C residual amplitude. Positive-only PWM (ua=30, ub=10) produced a 1.197 °C fundamental and 0.046 °C residual amplitude. The residual fraction fell from about 11.3% to 3.9%. This suggests less switching distortion, but the two trials used different amplitudes and mean temperatures, so they do not isolate the effect of polarity.
 
 ![Boundary-control and raw-PWM evidence](../figures/module_08/01_boundary_control.png)
 
