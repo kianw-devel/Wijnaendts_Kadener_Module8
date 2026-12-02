@@ -2,7 +2,7 @@
 
 **Benjamin Nakash-Kadener · November 27, 2026**  
 **Repository:** [Wijnaendts_Kadener_Module8](https://github.com/kianw-devel/Wijnaendts_Kadener_Module8)  
-**Analysis checkpoint: PENDING REVIEW AND COMMIT.** PDF filename: `A5_Kadener.pdf`.
+**Analysis checkpoint: 1ad082672ad1d960c52eeacc99d75136f8e2c717** PDF filename: `A5_Kadener.pdf`.
 
 ## Part 1 — Evidence that the S18 procedure was followed
 
